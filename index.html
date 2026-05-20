@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pichuarka SMP | 3D портал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Poppins', 'Orbitron', 'Montserrat', sans-serif;
+            color: white;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .main-page {
+            text-align: center;
+            background: transparent;
+        }
+
+        .title {
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #e0aaff, #9b4dff, #5a189a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(155, 77, 255, 0.5);
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .sub {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: #c77dff;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            background: rgba(0,0,0,0.4);
+            padding: 4px 12px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 42px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: inherit;
+            box-shadow: 0 0 15px rgba(128, 0, 255, 0.4);
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            color: #e5b8ff;
+            border: 1px solid rgba(156, 77, 255, 0.6);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: #3c096c;
+            border-color: #c77dff;
+            color: white;
+            box-shadow: 0 0 25px #9b4dff;
+        }
+
+        .form-card {
+            background: rgba(5, 1, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 2.5rem 2rem;
+            width: 90%;
+            max-width: 420px;
+            border: 1px solid rgba(156, 77, 255, 0.6);
+            box-shadow: 0 0 50px rgba(106, 13, 173, 0.5);
+            animation: fadeInScale 0.5s ease;
+        }
+
+        .form-card h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(135deg, #d4a5ff, #9b4dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #c084fc;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #6a0dad;
+            border-radius: 40px;
+            color: #f0e6ff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .input-group input:focus {
+            border-color: #c084fc;
+            box-shadow: 0 0 12px #9b4dff;
+            background: rgba(30, 10, 50, 0.8);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .btn-form {
+            padding: 10px 28px;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid #b77cff;
+            border-radius: 40px;
+            color: #e5b8ff;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-form:hover {
+            background: #5a189a;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px #b77cff;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link span {
+            color: #b87cff;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .back-link span:hover {
+            color: #e0aaff;
+        }
+
+        .error-msg {
+            color: #ff77aa;
+            font-size: 0.7rem;
+            margin-top: 5px;
+            margin-left: 10px;
+        }
+
+        .console-page {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            width: 90%;
+            max-width: 800px;
+            height: auto;
+            max-height: 80vh;
+            border-radius: 28px;
+            border: 1px solid #9b4dff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeInScale 0.5s ease;
+        }
+
+        .console-header {
+            background: linear-gradient(135deg, #1e0a30, #0d021d);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #6a0dad;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .console-header h3 {
+            color: #d9a7ff;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .console-user {
+            color: #c77dff;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 12px;
+            border-radius: 30px;
+        }
+
+        .console-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            min-height: 300px;
+            max-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message-item {
+            background: rgba(30, 10, 50, 0.5);
+            border-left: 3px solid #b77cff;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            word-break: break-word;
+            animation: messageSlide 0.3s ease;
+        }
+
+        .message-time {
+            color: #aa88ff;
+            font-size: 0.7rem;
+            margin-right: 10px;
+        }
+
+        .message-text {
+            color: #f0e6ff;
+        }
+
+        .console-input-area {
+            padding: 1rem;
+            border-top: 1px solid #4a1d6d;
+            display: flex;
+            gap: 12px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .console-input-area input {
+            flex: 1;
+            padding: 10px 16px;
+            background: #0d021db3;
+            border: 1px solid #7b2cbf;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .console-input-area input:focus {
+            border-color: #c084fc;
+        }
+
+        .console-input-area button {
+            background: #3c096c;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .console-input-area button:hover {
+            background: #7b2cbf;
+            box-shadow: 0 0 8px #b77cff;
+        }
+
+        .logout-btn {
+            background: rgba(156, 77, 255, 0.3);
+            border: 1px solid #b77cff;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #6a0dad;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e0a2ecc;
+            backdrop-filter: blur(12px);
+            padding: 12px 24px;
+            border-radius: 40px;
+            border-left: 4px solid #c084fc;
+            color: #f0e6ff;
+            font-weight: 500;
+            z-index: 1001;
+            font-size: 0.9rem;
+            pointer-events: none;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .toast-msg.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 600px) {
+            .btn-group { gap: 16px; }
+            .btn { padding: 10px 24px; font-size: 1rem; }
+            .form-card { padding: 1.8rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen" id="mainScreen">
+        <div class="main-page">
+            <div class="title">PICHUARKA SMP</div>
+            <div class="sub">3D experience • dark realm</div>
+            <div class="btn-group">
+                <button class="btn" id="openLoginBtn">ВХОД</button>
+                <button class="btn" id="openRegBtn">РЕГИСТРАЦИЯ</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="loginScreen">
+        <div class="form-card">
+            <h2>🔐 ВХОД</h2>
+            <div class="input-group">
+                <label>👤 НИК</label>
+                <input type="text" id="loginNick" placeholder="Ваш игровой ник" autocomplete="off">
+                <div id="loginNickError" class="error-msg"></div>
+            </div>
+            <div class="input-group">
+                <label>🔒 ПАРОЛЬ</label>
+                <input type="password" id="loginPassword" placeholder="Пароль">
+                <div id="loginPassError" class="error-msg"></div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-form" id="submitLoginBtn">ВОЙТИ</button>
+                <button class="btn-form" id="backFromLoginBtn">НАЗАД</button>
+            </div>
+            <div class="back-link">
+                <span id="backFromLoginLink">◀ Вернуться на главную</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="registerScreen">
+        <div class="form-card">
+            <h2>⚡ РЕГИСТРАЦИЯ</h2>
+            <div class="input-group">
+                <label>👤 НИК В МАЙНКРАФТЕ</label>
+                <input type="text" id="regNick" placeholder="Игровой ник" autocomplete="off">
+                <div id="regNickError" class="error-msg"></div>
+            </div>
+            <div class="input-group">
+                <label>🔒 ПАРОЛЬ</label>
+                <input type="password" id="regPassword" placeholder="Придумайте пароль">
+                <div id="regPassError" class="error-msg"></div>
+            </div>
+            <div class="input-group">
+                <label>🔄 ПОВТОРИТЬ ПАРОЛЬ</label>
+                <input type="password" id="regConfirmPassword" placeholder="Повторите пароль">
+                <div id="regConfirmError" class="error-msg"></div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-form" id="submitRegBtn">СОЗДАТЬ АККАУНТ</button>
+                <button class="btn-form" id="backFromRegBtn">НАЗАД</button>
+            </div>
+            <div class="back-link">
+                <span id="backFromRegLink">◀ Вернуться на главную</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="consoleScreen">
+        <div class="console-page">
+            <div class="console-header">
+                <h3>📡 PICHUARKA SMP | КОНСОЛЬ СООБЩЕНИЙ</h3>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <span class="console-user" id="consoleUsername">Игрок</span>
+                    <button class="logout-btn" id="logoutBtn">🚪 ВЫЙТИ</button>
+                </div>
+            </div>
+            <div class="console-messages" id="messagesContainer">
+                <div class="message-item">
+                    <span class="message-time">[СИСТЕМА]</span>
+                    <span class="message-text">✨ Добро пожаловать в консоль сервера Pichuarka SMP. Здесь будут отображаться события, связанные с будущим модом.</span>
+                </div>
+                <div class="message-item">
+                    <span class="message-time">[ИНФО]</span>
+                    <span class="message-text">⚙️ Данный раздел предназначен для интеграции с модом. Позже функционал будет расширен.</span>
+                </div>
+            </div>
+            <div class="console-input-area">
+                <input type="text" id="messageInput" placeholder="Введите сообщение для теста (связь с модом в разработке)..." autocomplete="off">
+                <button id="sendMsgBtn">ОТПРАВИТЬ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastMsg" class="toast-msg">✨ Pichuarka SMP 3D</div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        
+        // ---------- 3D СЦЕНА ----------
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x05010a);
+        scene.fog = new THREE.FogExp2(0x05010a, 0.008);
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(3, 2, 8);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+        
+        const renderScene = new RenderPass(scene, camera);
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.2, 0.3, 0.85);
+        bloomPass.threshold = 0.1;
+        bloomPass.strength = 0.9;
+        const effectComposer = new EffectComposer(renderer);
+        effectComposer.addPass(renderScene);
+        effectComposer.addPass(bloomPass);
+        
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.7;
+        controls.enableZoom = true;
+        controls.target.set(0, 0.5, 0);
+        
+        const ambientLight = new THREE.AmbientLight(0x1a0b2e, 0.55);
+        scene.add(ambientLight);
+        const mainLight = new THREE.DirectionalLight(0xc084fc, 0.8);
+        mainLight.position.set(2, 5, 3);
+        scene.add(mainLight);
+        const coreLight = new THREE.PointLight(0xaa66ff, 1.2);
+        coreLight.position.set(0, 0.5, 0);
+        scene.add(coreLight);
+        const flickerLight = new THREE.PointLight(0xb87cff, 0.9);
+        flickerLight.position.set(1.2, 1.2, 1.5);
+        scene.add(flickerLight);
+        
+        const ringGeo = new THREE.TorusGeometry(1.1, 0.08, 64, 200);
+        const ringMat = new THREE.MeshStandardMaterial({ color: 0xb873ff, emissive: 0x4a1d6d, emissiveIntensity: 0.7, metalness: 0.85 });
+        const mainRing = new THREE.Mesh(ringGeo, ringMat);
+        mainRing.position.y = 0.25;
+        mainRing.rotation.x = Math.PI / 2;
+        scene.add(mainRing);
+        
+        const outerRingGeo = new THREE.TorusGeometry(1.45, 0.06, 96, 300);
+        const outerRingMat = new THREE.MeshStandardMaterial({ color: 0x9a4dff, emissive: 0x3a0c6b, emissiveIntensity: 0.5 });
+        const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+        outerRing.position.y = 0.2;
+        outerRing.rotation.z = Math.PI / 4;
+        scene.add(outerRing);
+        
+        const crystalGeo = new THREE.IcosahedronGeometry(0.65, 0);
+        const crystalMat = new THREE.MeshStandardMaterial({ color: 0xcc77ff, emissive: 0x8811dd, emissiveIntensity: 0.9 });
+        const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+        crystal.position.y = 0.3;
+        scene.add(crystal);
+        
+        const particleCount = 1500;
+        const particlesGeo = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+            const rad = 2.2 + Math.random() * 3;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            positions[i*3] = rad * Math.sin(phi) * Math.cos(theta);
+            positions[i*3+1] = rad * Math.sin(phi) * Math.sin(theta) * 0.8 + 0.2;
+            positions[i*3+2] = rad * Math.cos(phi);
+        }
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particleMat = new THREE.PointsMaterial({ color: 0xb87cff, size: 0.04, transparent: true, blending: THREE.AdditiveBlending });
+        const particles = new THREE.Points(particlesGeo, particleMat);
+        scene.add(particles);
+        
+        const floorPlane = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshStandardMaterial({ color: 0x080018, metalness: 0.8, roughness: 0.2 }));
+        floorPlane.rotation.x = -Math.PI / 2;
+        floorPlane.position.y = -0.55;
+        scene.add(floorPlane);
+        const gridHelper = new THREE.GridHelper(12, 24, 0xaa66ff, 0x5a2a8c);
+        gridHelper.position.y = -0.5;
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = 0.25;
+        scene.add(gridHelper);
+        
+        let time = 0;
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            time += 0.012;
+            crystal.rotation.y = time * 0.5;
+            mainRing.rotation.z = time * 0.2;
+            outerRing.rotation.y = time * 0.15;
+            coreLight.intensity = 0.9 + Math.sin(time * 5) * 0.25;
+            flickerLight.intensity = 0.7 + Math.sin(time * 7) * 0.3;
+            particles.rotation.y = time * 0.03;
+            controls.update();
+            effectComposer.render();
+        }
+        animate3D();
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            effectComposer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // ---------- ЛОГИКА РАБОТЫ (ВСЕ КНОПКИ РАБОТАЮТ) ----------
+        let usersDB = [];
+        let currentLoggedUser = null;
+        
+        const mainScreen = document.getElementById('mainScreen');
+        const loginScreen = document.getElementById('loginScreen');
+        const registerScreen = document.getElementById('registerScreen');
+        const consoleScreen = document.getElementById('consoleScreen');
+        const toastEl = document.getElementById('toastMsg');
+        
+        function showToast(text, isError = false) {
+            toastEl.textContent = text;
+            if (isError) {
+                toastEl.style.borderLeftColor = '#ff77aa';
+                toastEl.style.background = '#2a0a20cc';
+            } else {
+                toastEl.style.borderLeftColor = '#c084fc';
+                toastEl.style.background = '#1e0a2ecc';
+            }
+            toastEl.classList.add('show');
+            setTimeout(() => toastEl.classList.remove('show'), 2800);
+        }
+        
+        function switchScreen(screenId) {
+            const screens = [mainScreen, loginScreen, registerScreen, consoleScreen];
+            screens.forEach(s => s.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+        
+        function addSystemMessage(text) {
+            const container = document.getElementById('messagesContainer');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message-item';
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+            msgDiv.innerHTML = `<span class="message-time">[${timeStr}]</span> <span class="message-text">🖥️ ${text}</span>`;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function showConsoleAfterAuth(username) {
+            currentLoggedUser = username;
+            document.getElementById('consoleUsername').innerText = username;
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = '';
+            addSystemMessage(`Добро пожаловать, ${username}! Вы вошли в консоль Pichuarka SMP.`);
+            addSystemMessage('📢 Здесь будут отображаться сообщения, связанные с модом (в будущем).');
+            addSystemMessage('💡 Сейчас можно отправлять тестовые сообщения, они будут отображаться в этой консоли.');
+            switchScreen('consoleScreen');
+        }
+        
+        function handleRegister() {
+            const nick = document.getElementById('regNick').value.trim();
+            const pwd = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirmPassword').value;
+            let valid = true;
+            document.getElementById('regNickError').innerText = '';
+            document.getElementById('regPassError').innerText = '';
+            document.getElementById('regConfirmError').innerText = '';
+            
+            if (!nick) { document.getElementById('regNickError').innerText = 'Введите ник'; valid = false; }
+            else if (nick.length < 3) { document.getElementById('regNickError').innerText = 'Минимум 3 символа'; valid = false; }
+            else if (!/^[a-zA-Z0-9_]{3,16}$/.test(nick)) { document.getElementById('regNickError').innerText = 'Латиница, цифры, _ (3-16)'; valid = false; }
+            if (!pwd) { document.getElementById('regPassError').innerText = 'Введите пароль'; valid = false; }
+            else if (pwd.length < 4) { document.getElementById('regPassError').innerText = 'Пароль не менее 4 символов'; valid = false; }
+            if (pwd !== confirm) { document.getElementById('regConfirmError').innerText = 'Пароли не совпадают'; valid = false; }
+            
+            if (valid) {
+                if (usersDB.find(u => u.nick === nick)) {
+                    showToast('Такой ник уже зарегистрирован', true);
+                    return;
+                }
+                usersDB.push({ nick, password: pwd });
+                showToast(`Аккаунт ${nick} успешно создан! Теперь войдите.`, false);
+                document.getElementById('regNick').value = '';
+                document.getElementById('regPassword').value = '';
+                document.getElementById('regConfirmPassword').value = '';
+                switchScreen('loginScreen');
+                document.getElementById('loginNick').value = nick;
+                document.getElementById('loginPassword').value = '';
+            } else {
+                showToast('Проверьте правильность полей', true);
+            }
+        }
+        
+        function handleLogin() {
+            const nick = document.getElementById('loginNick').value.trim();
+            const pwd = document.getElementById('loginPassword').value;
+            document.getElementById('loginNickError').innerText = '';
+            document.getElementById('loginPassError').innerText = '';
+            if (!nick) { document.getElementById('loginNickError').innerText = 'Укажите ник'; return; }
+            if (!pwd) { document.getElementById('loginPassError').innerText = 'Введите пароль'; return; }
+            const user = usersDB.find(u => u.nick === nick && u.password === pwd);
+            if (user) {
+                showToast(`Добро пожаловать, ${nick}!`, false);
+                showConsoleAfterAuth(nick);
+            } else {
+                showToast('Неверный ник или пароль', true);
+                document.getElementById('loginPassError').innerText = 'Неверные данные';
+            }
+        }
+        
+        function sendConsoleMessage() {
+            const input = document.getElementById('messageInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            if (currentLoggedUser) {
+                const container = document.getElementById('messagesContainer');
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'message-item';
+                const now = new Date();
+                const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+                msgDiv.innerHTML = `<span class="message-time">[${timeStr}]</span> <span class="message-text"><span style="color:#c77dff;">${currentLoggedUser}</span>: ${msg}</span>`;
+                container.appendChild(msgDiv);
+                container.scrollTop = container.scrollHeight;
+                setTimeout(() => {
+                    addSystemMessage(`[МОД] Ваше сообщение принято: "${msg}". Скоро здесь появится полноценная интеграция.`);
+                }, 300);
+            } else {
+                addSystemMessage('Ошибка: сессия не активна');
+            }
+            input.value = '';
+        }
+        
+        function logout() {
+            currentLoggedUser = null;
+            switchScreen('mainScreen');
+            showToast('Вы вышли из системы', false);
+        }
+        
+        document.getElementById('openLoginBtn').addEventListener('click', () => switchScreen('loginScreen'));
+        document.getElementById('openRegBtn').addEventListener('click', () => switchScreen('registerScreen'));
+        document.getElementById('submitLoginBtn').addEventListener('click', handleLogin);
+        document.getElementById('backFromLoginBtn').addEventListener('click', () => switchScreen('mainScreen'));
+        document.getElementById('backFromLoginLink').addEventListener('click', () => switchScreen('mainScreen'));
+        document.getElementById('submitRegBtn').addEventListener('click', handleRegister);
+        document.getElementById('backFromRegBtn').addEventListener('click', () => switchScreen('mainScreen'));
+        document.getElementById('backFromRegLink').addEventListener('click', () => switchScreen('mainScreen'));
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+        document.getElementById('sendMsgBtn').addEventListener('click', sendConsoleMessage);
+        document.getElementById('messageInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') sendConsoleMessage(); });
+        
+        usersDB.push({ nick: 'TestPlayer', password: '1234' });
+        
+        setTimeout(() => showToast('3D портал Pichuarka SMP | Войдите или зарегистрируйтесь', false), 500);
+    </script>
+</body>
+</html>
