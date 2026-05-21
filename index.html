@@ -31,6 +31,7 @@
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
+            overflow-y: auto;
         }
 
         .screen.hidden {
@@ -71,16 +72,17 @@
             animation: fadeInUp 1s ease-out 0.2s backwards;
         }
 
-        .btn-group {
+        .main-buttons {
             display: flex;
-            gap: 30px;
-            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
             justify-content: center;
+            margin-bottom: 30px;
         }
 
         .btn {
-            padding: 14px 42px;
-            font-size: 1.2rem;
+            padding: 14px 32px;
+            font-size: 1.1rem;
             font-weight: bold;
             border: none;
             border-radius: 60px;
@@ -102,6 +104,11 @@
             border-color: #c77dff;
             color: white;
             box-shadow: 0 0 25px #9b4dff;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
         }
 
         .form-card {
@@ -141,7 +148,7 @@
             font-weight: 500;
         }
 
-        .input-group input {
+        .input-group input, .input-group textarea {
             width: 100%;
             padding: 12px 16px;
             background: rgba(0, 0, 0, 0.6);
@@ -150,11 +157,10 @@
             color: #f0e6ff;
             font-size: 1rem;
             outline: none;
-            transition: all 0.3s;
             font-family: inherit;
         }
 
-        .input-group input:focus {
+        .input-group input:focus, .input-group textarea:focus {
             border-color: #c084fc;
             box-shadow: 0 0 12px #9b4dff;
             background: rgba(30, 10, 50, 0.8);
@@ -197,10 +203,6 @@
             text-decoration: underline;
             font-size: 0.85rem;
             transition: 0.2s;
-        }
-
-        .back-link span:hover {
-            color: #e0aaff;
         }
 
         .error-msg {
@@ -276,10 +278,6 @@
             margin-right: 10px;
         }
 
-        .message-text {
-            color: #f0e6ff;
-        }
-
         .console-input-area {
             padding: 1rem;
             border-top: 1px solid #4a1d6d;
@@ -299,10 +297,6 @@
             outline: none;
         }
 
-        .console-input-area input:focus {
-            border-color: #c084fc;
-        }
-
         .console-input-area button {
             background: #3c096c;
             border: none;
@@ -310,12 +304,6 @@
             border-radius: 40px;
             color: white;
             cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .console-input-area button:hover {
-            background: #7b2cbf;
-            box-shadow: 0 0 8px #b77cff;
         }
 
         .logout-btn {
@@ -324,45 +312,161 @@
             padding: 6px 14px;
             border-radius: 30px;
             cursor: pointer;
-            font-size: 0.8rem;
-            transition: 0.2s;
         }
 
-        .logout-btn:hover {
-            background: #6a0dad;
+        .content-card {
+            background: rgba(5, 1, 15, 0.75);
+            backdrop-filter: blur(15px);
+            border-radius: 28px;
+            border: 1px solid rgba(156, 77, 255, 0.4);
+            padding: 30px;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .content-card h2 {
+            color: #c77dff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .crafts-grid, .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .craft-item, .ad-card {
+            background: rgba(0,0,0,0.5);
+            border-radius: 16px;
+            padding: 15px;
+            border-left: 3px solid #9b4dff;
+        }
+
+        .craft-name, .ad-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d4a5ff;
+        }
+
+        .craft-recipe, .ad-desc {
+            font-size: 0.85rem;
+            margin-top: 10px;
+            color: #bbb;
+        }
+
+        .ad-coords {
+            font-size: 0.75rem;
+            color: #9b4dff;
+            margin-top: 8px;
+        }
+
+        .ad-author {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .ad-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: #1a0a2e;
+        }
+
+        .admin-panel {
+            background: rgba(156,77,255,0.15);
+            border: 2px solid #9b4dff;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .pending-ad {
+            background: rgba(0,0,0,0.5);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .approve-btn {
+            background: #2e7d32;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #c62828;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .admin-badge {
+            background: #9b4dff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-left: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+
+        .username {
+            color: #c77dff;
+        }
+
+        .top-bar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aa88ff;
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         @keyframes messageSlide {
-            from {
-                opacity: 0;
-                transform: translateX(-15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
         .toast-msg {
@@ -374,35 +478,61 @@
             padding: 12px 24px;
             border-radius: 40px;
             border-left: 4px solid #c084fc;
-            color: #f0e6ff;
-            font-weight: 500;
             z-index: 1001;
-            font-size: 0.9rem;
-            pointer-events: none;
             transform: translateX(120%);
             transition: transform 0.3s ease;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
         }
         .toast-msg.show {
             transform: translateX(0);
         }
 
-        @media (max-width: 600px) {
-            .btn-group { gap: 16px; }
-            .btn { padding: 10px 24px; font-size: 1rem; }
-            .form-card { padding: 1.8rem 1.5rem; }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
         }
+        .modal.hidden { display: none; }
+
+        .hidden { display: none; }
     </style>
 </head>
 <body>
+
+    <div class="top-bar">
+        <div id="authSection">
+            <div id="notLoggedIn">
+                <button class="btn btn-small" onclick="showLoginModal()">ВОЙТИ</button>
+                <button class="btn btn-small" onclick="showRegisterModal()">РЕГИСТРАЦИЯ</button>
+            </div>
+            <div id="loggedIn" class="hidden">
+                <div class="user-info">
+                    <span class="username" id="currentUsername"></span>
+                    <span id="adminBadge" class="admin-badge hidden">ADMIN</span>
+                    <button class="logout-btn" onclick="logout()">ВЫЙТИ</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="screen" id="mainScreen">
         <div class="main-page">
             <div class="title">PICHUARKA SMP</div>
             <div class="sub">3D experience • dark realm</div>
+            <div class="main-buttons">
+                <button class="btn" onclick="showContentPage('crafts')">🔨 КРАФТЫ</button>
+                <button class="btn" onclick="showContentPage('ads')">📢 ОБЪЯВЛЕНИЯ</button>
+                <button class="btn" onclick="showContentPage('rules')">📜 ПРАВИЛА</button>
+            </div>
             <div class="btn-group">
-                <button class="btn" id="openLoginBtn">ВХОД</button>
-                <button class="btn" id="openRegBtn">РЕГИСТРАЦИЯ</button>
+                <button class="btn" onclick="showLoginModal()">ВХОД</button>
+                <button class="btn" onclick="showRegisterModal()">РЕГИСТРАЦИЯ</button>
             </div>
         </div>
     </div>
@@ -412,7 +542,7 @@
             <h2>🔐 ВХОД</h2>
             <div class="input-group">
                 <label>👤 НИК</label>
-                <input type="text" id="loginNick" placeholder="Ваш игровой ник" autocomplete="off">
+                <input type="text" id="loginNick" placeholder="Ваш игровой ник">
                 <div id="loginNickError" class="error-msg"></div>
             </div>
             <div class="input-group">
@@ -421,11 +551,11 @@
                 <div id="loginPassError" class="error-msg"></div>
             </div>
             <div class="form-actions">
-                <button class="btn-form" id="submitLoginBtn">ВОЙТИ</button>
-                <button class="btn-form" id="backFromLoginBtn">НАЗАД</button>
+                <button class="btn-form" onclick="login()">ВОЙТИ</button>
+                <button class="btn-form" onclick="switchScreen('mainScreen')">НАЗАД</button>
             </div>
             <div class="back-link">
-                <span id="backFromLoginLink">◀ Вернуться на главную</span>
+                <span onclick="switchScreen('mainScreen')">◀ Вернуться на главную</span>
             </div>
         </div>
     </div>
@@ -435,7 +565,7 @@
             <h2>⚡ РЕГИСТРАЦИЯ</h2>
             <div class="input-group">
                 <label>👤 НИК В МАЙНКРАФТЕ</label>
-                <input type="text" id="regNick" placeholder="Игровой ник" autocomplete="off">
+                <input type="text" id="regNick" placeholder="Игровой ник">
                 <div id="regNickError" class="error-msg"></div>
             </div>
             <div class="input-group">
@@ -449,11 +579,11 @@
                 <div id="regConfirmError" class="error-msg"></div>
             </div>
             <div class="form-actions">
-                <button class="btn-form" id="submitRegBtn">СОЗДАТЬ АККАУНТ</button>
-                <button class="btn-form" id="backFromRegBtn">НАЗАД</button>
+                <button class="btn-form" onclick="register()">СОЗДАТЬ АККАУНТ</button>
+                <button class="btn-form" onclick="switchScreen('mainScreen')">НАЗАД</button>
             </div>
             <div class="back-link">
-                <span id="backFromRegLink">◀ Вернуться на главную</span>
+                <span onclick="switchScreen('mainScreen')">◀ Вернуться на главную</span>
             </div>
         </div>
     </div>
@@ -464,27 +594,79 @@
                 <h3>📡 PICHUARKA SMP | КОНСОЛЬ СООБЩЕНИЙ</h3>
                 <div style="display: flex; gap: 12px; align-items: center;">
                     <span class="console-user" id="consoleUsername">Игрок</span>
-                    <button class="logout-btn" id="logoutBtn">🚪 ВЫЙТИ</button>
+                    <button class="logout-btn" onclick="logout()">🚪 ВЫЙТИ</button>
                 </div>
             </div>
             <div class="console-messages" id="messagesContainer">
                 <div class="message-item">
                     <span class="message-time">[СИСТЕМА]</span>
-                    <span class="message-text">✨ Добро пожаловать в консоль сервера Pichuarka SMP. Здесь будут отображаться события, связанные с будущим модом.</span>
-                </div>
-                <div class="message-item">
-                    <span class="message-time">[ИНФО]</span>
-                    <span class="message-text">⚙️ Данный раздел предназначен для интеграции с модом. Позже функционал будет расширен.</span>
+                    <span>✨ Добро пожаловать в консоль сервера</span>
                 </div>
             </div>
             <div class="console-input-area">
-                <input type="text" id="messageInput" placeholder="Введите сообщение для теста (связь с модом в разработке)..." autocomplete="off">
-                <button id="sendMsgBtn">ОТПРАВИТЬ</button>
+                <input type="text" id="messageInput" placeholder="Тестовое сообщение...">
+                <button onclick="sendConsoleMessage()">ОТПРАВИТЬ</button>
             </div>
         </div>
     </div>
 
-    <div id="toastMsg" class="toast-msg">✨ Pichuarka SMP 3D</div>
+    <!-- Страница Крафтов -->
+    <div class="screen hidden" id="craftsScreen">
+        <div class="content-card">
+            <h2>🔨 КРАФТЫ</h2>
+            <button class="btn btn-small" style="margin-bottom:20px" onclick="switchScreen('mainScreen')">← НАЗАД</button>
+            <div id="craftsList" class="crafts-grid">
+                <div class="empty-state">📭 Пока ничего нет. Админ скоро добавит крафты!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница Объявлений -->
+    <div class="screen hidden" id="adsScreen">
+        <div class="content-card">
+            <h2>📢 ОБЪЯВЛЕНИЯ</h2>
+            <button class="btn btn-small" style="margin-bottom:20px" onclick="switchScreen('mainScreen')">← НАЗАД</button>
+            
+            <div id="createAdButton" style="margin-bottom: 20px;">
+                <button class="btn" onclick="showCreateAdModal()">➕ СОЗДАТЬ ОБЪЯВЛЕНИЕ</button>
+            </div>
+            
+            <div id="adminAdsPanel" class="admin-panel hidden">
+                <h3>🔧 АДМИН-ПАНЕЛЬ: НА МОДЕРАЦИИ</h3>
+                <div id="pendingAdsList"></div>
+            </div>
+            
+            <h3>📋 ОПУБЛИКОВАННЫЕ ОБЪЯВЛЕНИЯ</h3>
+            <div id="publishedAdsList" class="ads-grid"></div>
+        </div>
+    </div>
+
+    <!-- Страница Правил -->
+    <div class="screen hidden" id="rulesScreen">
+        <div class="content-card">
+            <h2>📜 ПРАВИЛА СЕРВЕРА</h2>
+            <button class="btn btn-small" style="margin-bottom:20px" onclick="switchScreen('mainScreen')">← НАЗАД</button>
+            <div id="rulesList" class="crafts-grid">
+                <div class="empty-state">📋 Пока ничего нет. Админ скоро добавит правила!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="createAdModal" class="modal hidden">
+        <div class="form-card" style="max-width: 600px;">
+            <h2>📝 СОЗДАТЬ ОБЪЯВЛЕНИЕ</h2>
+            <div class="input-group"><label>📷 ИЗОБРАЖЕНИЕ (PNG)</label><input type="file" id="adImage" accept="image/png"></div>
+            <div class="input-group"><label>📌 НАЗВАНИЕ</label><input type="text" id="adTitle" placeholder="Название"></div>
+            <div class="input-group"><label>📄 ОПИСАНИЕ</label><textarea id="adDesc" rows="3" placeholder="Описание"></textarea></div>
+            <div class="input-group"><label>📍 КООРДИНАТЫ</label><input type="text" id="adCoords" placeholder="X Y Z"></div>
+            <div class="form-actions">
+                <button class="btn-form" onclick="createAd()">СОЗДАТЬ</button>
+                <button class="btn-form" onclick="closeModals()">ОТМЕНА</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastMsg" class="toast-msg"></div>
 
     <script type="importmap">
         {
@@ -502,7 +684,7 @@
         import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
         import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
         
-        // ---------- 3D СЦЕНА ----------
+        // 3D СЦЕНА
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x05010a);
         scene.fog = new THREE.FogExp2(0x05010a, 0.008);
@@ -608,151 +790,279 @@
             effectComposer.setSize(window.innerWidth, window.innerHeight);
         });
         
-        // ---------- ЛОГИКА РАБОТЫ (ВСЕ КНОПКИ РАБОТАЮТ) ----------
-        let usersDB = [];
-        let currentLoggedUser = null;
+        // ========== ЛОГИКА ==========
         
-        const mainScreen = document.getElementById('mainScreen');
-        const loginScreen = document.getElementById('loginScreen');
-        const registerScreen = document.getElementById('registerScreen');
-        const consoleScreen = document.getElementById('consoleScreen');
-        const toastEl = document.getElementById('toastMsg');
+        let usersDB = JSON.parse(localStorage.getItem('pichuarka_users') || '[]');
+        let adsList = JSON.parse(localStorage.getItem('pichuarka_ads') || '[]');
+        let currentUser = null;
+        let isAdminUser = false;
+        const ADMIN_NICK = "pichuarka_EpVp";
+        const ADMIN_PASSWORD = "092517199";
         
-        function showToast(text, isError = false) {
-            toastEl.textContent = text;
-            if (isError) {
-                toastEl.style.borderLeftColor = '#ff77aa';
-                toastEl.style.background = '#2a0a20cc';
-            } else {
-                toastEl.style.borderLeftColor = '#c084fc';
-                toastEl.style.background = '#1e0a2ecc';
+        function saveUsers() { localStorage.setItem('pichuarka_users', JSON.stringify(usersDB)); }
+        function saveAds() { localStorage.setItem('pichuarka_ads', JSON.stringify(adsList)); }
+        
+        // Создаём админа с новым паролем
+        if (!usersDB.find(u => u.nick === ADMIN_NICK)) {
+            usersDB.push({ nick: ADMIN_NICK, password: ADMIN_PASSWORD, isAdmin: true });
+            saveUsers();
+        } else {
+            let admin = usersDB.find(u => u.nick === ADMIN_NICK);
+            if (admin.password !== ADMIN_PASSWORD) {
+                admin.password = ADMIN_PASSWORD;
+                saveUsers();
             }
-            toastEl.classList.add('show');
-            setTimeout(() => toastEl.classList.remove('show'), 2800);
+        }
+        
+        function showToast(msg, isErr = false) {
+            let toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = isErr ? '#ff77aa' : '#c084fc';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
         }
         
         function switchScreen(screenId) {
-            const screens = [mainScreen, loginScreen, registerScreen, consoleScreen];
-            screens.forEach(s => s.classList.add('hidden'));
+            const screens = ['mainScreen', 'loginScreen', 'registerScreen', 'consoleScreen', 'craftsScreen', 'adsScreen', 'rulesScreen'];
+            screens.forEach(id => document.getElementById(id).classList.add('hidden'));
             document.getElementById(screenId).classList.remove('hidden');
         }
         
-        function addSystemMessage(text) {
-            const container = document.getElementById('messagesContainer');
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'message-item';
-            const now = new Date();
-            const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
-            msgDiv.innerHTML = `<span class="message-time">[${timeStr}]</span> <span class="message-text">🖥️ ${text}</span>`;
-            container.appendChild(msgDiv);
-            container.scrollTop = container.scrollHeight;
+        function showContentPage(page) {
+            if (page === 'crafts') {
+                switchScreen('craftsScreen');
+            } else if (page === 'ads') {
+                loadAdsPage();
+                switchScreen('adsScreen');
+            } else if (page === 'rules') {
+                switchScreen('rulesScreen');
+            }
         }
         
-        function showConsoleAfterAuth(username) {
-            currentLoggedUser = username;
-            document.getElementById('consoleUsername').innerText = username;
-            const container = document.getElementById('messagesContainer');
-            container.innerHTML = '';
-            addSystemMessage(`Добро пожаловать, ${username}! Вы вошли в консоль Pichuarka SMP.`);
-            addSystemMessage('📢 Здесь будут отображаться сообщения, связанные с модом (в будущем).');
-            addSystemMessage('💡 Сейчас можно отправлять тестовые сообщения, они будут отображаться в этой консоли.');
-            switchScreen('consoleScreen');
+        function loadAdsPage() {
+            let publishedContainer = document.getElementById('publishedAdsList');
+            let pendingContainer = document.getElementById('pendingAdsList');
+            let adminPanel = document.getElementById('adminAdsPanel');
+            let createBtn = document.getElementById('createAdButton');
+            
+            if (isAdminUser) adminPanel.classList.remove('hidden');
+            else adminPanel.classList.add('hidden');
+            
+            if (currentUser) createBtn.style.display = 'block';
+            else createBtn.style.display = 'none';
+            
+            let approvedAds = adsList.filter(ad => ad.status === 'approved');
+            publishedContainer.innerHTML = '';
+            if (approvedAds.length === 0) {
+                publishedContainer.innerHTML = '<div class="empty-state">📭 Пока нет объявлений</div>';
+            } else {
+                approvedAds.forEach(ad => {
+                    publishedContainer.innerHTML += `
+                        <div class="ad-card">
+                            <img class="ad-image" src="${ad.imageData || 'https://via.placeholder.com/300x140/1a0a2e/9b4dff?text=No+Image'}" alt="${ad.title}">
+                            <div class="ad-title">${ad.title}</div>
+                            <div class="ad-desc">${ad.desc}</div>
+                            <div class="ad-coords">📍 ${ad.coords}</div>
+                            <div class="ad-author">👤 ${ad.author}</div>
+                        </div>
+                    `;
+                });
+            }
+            
+            if (isAdminUser) {
+                let pendingAds = adsList.filter(ad => ad.status === 'pending');
+                pendingContainer.innerHTML = '';
+                if (pendingAds.length === 0) {
+                    pendingContainer.innerHTML = '<div class="empty-state">⏳ Нет объявлений на модерации</div>';
+                } else {
+                    pendingAds.forEach(ad => {
+                        pendingContainer.innerHTML += `
+                            <div class="pending-ad">
+                                <div class="pending-ad-info">
+                                    <strong>${ad.title}</strong><br>
+                                    ${ad.desc}<br>
+                                    📍 ${ad.coords} | 👤 ${ad.author}
+                                </div>
+                                <div class="pending-ad-actions">
+                                    <button class="approve-btn" onclick="approveAd(${ad.id})">✅ ОДОБРИТЬ</button>
+                                    <button class="reject-btn" onclick="rejectAd(${ad.id})">❌ ОТКЛОНИТЬ</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            }
         }
         
-        function handleRegister() {
-            const nick = document.getElementById('regNick').value.trim();
-            const pwd = document.getElementById('regPassword').value;
-            const confirm = document.getElementById('regConfirmPassword').value;
+        window.approveAd = function(id) {
+            let ad = adsList.find(a => a.id === id);
+            if (ad) {
+                ad.status = 'approved';
+                saveAds();
+                showToast(`Объявление "${ad.title}" одобрено!`);
+                loadAdsPage();
+            }
+        };
+        
+        window.rejectAd = function(id) {
+            adsList = adsList.filter(a => a.id !== id);
+            saveAds();
+            showToast('Объявление отклонено и удалено');
+            loadAdsPage();
+        };
+        
+        window.showCreateAdModal = function() {
+            if (!currentUser) {
+                showToast('Сначала войдите в аккаунт', true);
+                return;
+            }
+            document.getElementById('createAdModal').classList.remove('hidden');
+        };
+        
+        window.closeModals = function() {
+            document.getElementById('createAdModal').classList.add('hidden');
+        };
+        
+        window.createAd = function() {
+            let title = document.getElementById('adTitle').value.trim();
+            let desc = document.getElementById('adDesc').value.trim();
+            let coords = document.getElementById('adCoords').value.trim();
+            let imageFile = document.getElementById('adImage').files[0];
+            
+            if (!title || !desc || !coords) {
+                showToast('Заполните все поля', true);
+                return;
+            }
+            
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                let newAd = {
+                    id: Date.now(),
+                    title: title,
+                    desc: desc,
+                    coords: coords,
+                    author: currentUser,
+                    imageData: e.target.result || null,
+                    status: 'pending'
+                };
+                adsList.push(newAd);
+                saveAds();
+                showToast('Объявление создано! Ожидает одобрения администратора.');
+                closeModals();
+                document.getElementById('adTitle').value = '';
+                document.getElementById('adDesc').value = '';
+                document.getElementById('adCoords').value = '';
+                document.getElementById('adImage').value = '';
+                if (document.getElementById('adsScreen').classList.contains('hidden') === false) {
+                    loadAdsPage();
+                }
+            };
+            
+            if (imageFile) {
+                if (imageFile.type === 'image/png') {
+                    reader.readAsDataURL(imageFile);
+                } else {
+                    showToast('Можно загружать только PNG изображения', true);
+                }
+            } else {
+                reader.onloadend({ target: { result: null } });
+                reader.onload();
+            }
+        };
+        
+        function login() {
+            let nick = document.getElementById('loginNick').value.trim();
+            let pwd = document.getElementById('loginPassword').value;
+            let user = usersDB.find(u => u.nick === nick && u.password === pwd);
+            if (user) {
+                currentUser = nick;
+                isAdminUser = user.isAdmin === true || nick === ADMIN_NICK;
+                updateUI();
+                switchScreen('mainScreen');
+                showToast(`Добро пожаловать, ${nick}!`);
+                if (isAdminUser) showToast(`🔧 Вы вошли как администратор!`);
+            } else {
+                showToast('Неверный ник или пароль', true);
+            }
+        }
+        
+        function register() {
+            let nick = document.getElementById('regNick').value.trim();
+            let pwd = document.getElementById('regPassword').value;
+            let confirm = document.getElementById('regConfirmPassword').value;
             let valid = true;
             document.getElementById('regNickError').innerText = '';
             document.getElementById('regPassError').innerText = '';
             document.getElementById('regConfirmError').innerText = '';
             
-            if (!nick) { document.getElementById('regNickError').innerText = 'Введите ник'; valid = false; }
-            else if (nick.length < 3) { document.getElementById('regNickError').innerText = 'Минимум 3 символа'; valid = false; }
-            else if (!/^[a-zA-Z0-9_]{3,16}$/.test(nick)) { document.getElementById('regNickError').innerText = 'Латиница, цифры, _ (3-16)'; valid = false; }
-            if (!pwd) { document.getElementById('regPassError').innerText = 'Введите пароль'; valid = false; }
-            else if (pwd.length < 4) { document.getElementById('regPassError').innerText = 'Пароль не менее 4 символов'; valid = false; }
+            if (!nick || nick.length < 3) { document.getElementById('regNickError').innerText = 'Минимум 3 символа'; valid = false; }
+            else if (!/^[a-zA-Z0-9_]{3,16}$/.test(nick)) { document.getElementById('regNickError').innerText = 'Латиница, цифры, _'; valid = false; }
+            if (!pwd || pwd.length < 4) { document.getElementById('regPassError').innerText = 'Пароль не менее 4 символов'; valid = false; }
             if (pwd !== confirm) { document.getElementById('regConfirmError').innerText = 'Пароли не совпадают'; valid = false; }
+            if (usersDB.find(u => u.nick === nick)) { document.getElementById('regNickError').innerText = 'Ник уже занят'; valid = false; }
             
             if (valid) {
-                if (usersDB.find(u => u.nick === nick)) {
-                    showToast('Такой ник уже зарегистрирован', true);
-                    return;
-                }
-                usersDB.push({ nick, password: pwd });
-                showToast(`Аккаунт ${nick} успешно создан! Теперь войдите.`, false);
+                let isAdmin = (nick === ADMIN_NICK);
+                usersDB.push({ nick: nick, password: pwd, isAdmin: isAdmin });
+                saveUsers();
+                showToast(`Аккаунт ${nick} создан! Теперь войдите.`);
+                switchScreen('loginScreen');
+                document.getElementById('loginNick').value = nick;
                 document.getElementById('regNick').value = '';
                 document.getElementById('regPassword').value = '';
                 document.getElementById('regConfirmPassword').value = '';
-                switchScreen('loginScreen');
-                document.getElementById('loginNick').value = nick;
-                document.getElementById('loginPassword').value = '';
             } else {
                 showToast('Проверьте правильность полей', true);
             }
         }
         
-        function handleLogin() {
-            const nick = document.getElementById('loginNick').value.trim();
-            const pwd = document.getElementById('loginPassword').value;
-            document.getElementById('loginNickError').innerText = '';
-            document.getElementById('loginPassError').innerText = '';
-            if (!nick) { document.getElementById('loginNickError').innerText = 'Укажите ник'; return; }
-            if (!pwd) { document.getElementById('loginPassError').innerText = 'Введите пароль'; return; }
-            const user = usersDB.find(u => u.nick === nick && u.password === pwd);
-            if (user) {
-                showToast(`Добро пожаловать, ${nick}!`, false);
-                showConsoleAfterAuth(nick);
+        function logout() {
+            currentUser = null;
+            isAdminUser = false;
+            updateUI();
+            switchScreen('mainScreen');
+            showToast('Вы вышли из системы');
+        }
+        
+        function updateUI() {
+            if (currentUser) {
+                document.getElementById('notLoggedIn').classList.add('hidden');
+                document.getElementById('loggedIn').classList.remove('hidden');
+                document.getElementById('currentUsername').textContent = currentUser;
+                let adminBadge = document.getElementById('adminBadge');
+                if (isAdminUser) adminBadge.classList.remove('hidden');
+                else adminBadge.classList.add('hidden');
             } else {
-                showToast('Неверный ник или пароль', true);
-                document.getElementById('loginPassError').innerText = 'Неверные данные';
+                document.getElementById('notLoggedIn').classList.remove('hidden');
+                document.getElementById('loggedIn').classList.add('hidden');
             }
         }
         
         function sendConsoleMessage() {
-            const input = document.getElementById('messageInput');
-            const msg = input.value.trim();
-            if (!msg) return;
-            if (currentLoggedUser) {
-                const container = document.getElementById('messagesContainer');
-                const msgDiv = document.createElement('div');
-                msgDiv.className = 'message-item';
-                const now = new Date();
-                const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
-                msgDiv.innerHTML = `<span class="message-time">[${timeStr}]</span> <span class="message-text"><span style="color:#c77dff;">${currentLoggedUser}</span>: ${msg}</span>`;
-                container.appendChild(msgDiv);
+            let input = document.getElementById('messageInput');
+            let msg = input.value.trim();
+            if (msg && currentUser) {
+                let container = document.getElementById('messagesContainer');
+                let d = new Date();
+                let time = `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}:${d.getSeconds().toString().padStart(2,'0')}`;
+                container.innerHTML += `<div class="message-item"><span class="message-time">[${time}]</span><span style="color:#c77dff">${currentUser}</span>: ${msg}</div>`;
                 container.scrollTop = container.scrollHeight;
-                setTimeout(() => {
-                    addSystemMessage(`[МОД] Ваше сообщение принято: "${msg}". Скоро здесь появится полноценная интеграция.`);
-                }, 300);
-            } else {
-                addSystemMessage('Ошибка: сессия не активна');
+                input.value = '';
             }
-            input.value = '';
         }
         
-        function logout() {
-            currentLoggedUser = null;
-            switchScreen('mainScreen');
-            showToast('Вы вышли из системы', false);
-        }
+        window.showLoginModal = function() { switchScreen('loginScreen'); };
+        window.showRegisterModal = function() { switchScreen('registerScreen'); };
+        window.login = login;
+        window.register = register;
+        window.logout = logout;
+        window.sendConsoleMessage = sendConsoleMessage;
+        window.switchScreen = switchScreen;
+        window.showContentPage = showContentPage;
         
-        document.getElementById('openLoginBtn').addEventListener('click', () => switchScreen('loginScreen'));
-        document.getElementById('openRegBtn').addEventListener('click', () => switchScreen('registerScreen'));
-        document.getElementById('submitLoginBtn').addEventListener('click', handleLogin);
-        document.getElementById('backFromLoginBtn').addEventListener('click', () => switchScreen('mainScreen'));
-        document.getElementById('backFromLoginLink').addEventListener('click', () => switchScreen('mainScreen'));
-        document.getElementById('submitRegBtn').addEventListener('click', handleRegister);
-        document.getElementById('backFromRegBtn').addEventListener('click', () => switchScreen('mainScreen'));
-        document.getElementById('backFromRegLink').addEventListener('click', () => switchScreen('mainScreen'));
-        document.getElementById('logoutBtn').addEventListener('click', logout);
-        document.getElementById('sendMsgBtn').addEventListener('click', sendConsoleMessage);
-        document.getElementById('messageInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') sendConsoleMessage(); });
+        updateUI();
         
-        usersDB.push({ nick: 'TestPlayer', password: '1234' });
-        
-        setTimeout(() => showToast('3D портал Pichuarka SMP | Войдите или зарегистрируйтесь', false), 500);
+        setTimeout(() => showToast('3D портал Pichuarka SMP | Добро пожаловать!'), 500);
     </script>
 </body>
 </html>
